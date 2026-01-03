@@ -32,7 +32,7 @@ ReactNativeDictionaryLoader.prototype.loadArrayBuffer = async function (
     }
 
     const file = new File(uri);
-    const fileContents = file.base64Sync();
+    const fileContents = await file.base64();
 
     // Convert the base64 string to a Buffer
     const buffer = Buffer.from(fileContents, "base64");
